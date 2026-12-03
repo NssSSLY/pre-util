@@ -1,0 +1,190 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Toolbox.App.ViewModels"
+             xmlns:f="using:Toolbox.App.ViewModels.Fields"
+             xmlns:p="using:Toolbox.Core.Plugins"
+             xmlns:c="using:Toolbox.App.Controls"
+             x:Class="Toolbox.App.Views.ToolPageView"
+             x:DataType="vm:ToolPageViewModel">
+  <ScrollViewer Padding="32,20,32,36">
+    <StackPanel Spacing="20" MaxWidth="860" HorizontalAlignment="Stretch">
+      <!-- 返回与工具标题 -->
+      <Grid ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="14">
+        <Button Classes="subtle" Command="{Binding BackCommand}" ToolTip.Tip="返回工具列表" VerticalAlignment="Center">
+          <TextBlock Classes="icon" Text="&#xE72B;" />
+        </Button>
+        <Border Grid.Column="1" Classes="icon-tile" Width="46" Height="46">
+          <TextBlock Text="{Binding Icon}" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center" />
+        </Border>
+        <StackPanel Grid.Column="2" VerticalAlignment="Center" Spacing="3">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <TextBlock Classes="subtitle" Text="{Binding Name}" />
+            <Border Classes="tag" VerticalAlignment="Center">
+              <TextBlock Text="{Binding RuntimeLabel}" />
+            </Border>
+            <Border Classes="tag" VerticalAlignment="Center">
+              <TextBlock Text="{Binding Version}" />
+            </Border>
+          </StackPanel>
+          <TextBlock Classes="caption" Text="{Binding Description}" TextWrapping="Wrap" />
+        </StackPanel>
+        <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+          <Button Classes="accent"
+                  Command="{Binding RunCommand}"
+                  IsVisible="{Binding !IsRunning}"
+                  Padding="18,8">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <TextBlock Classes="icon" Text="&#xE768;" FontSize="13" />
+              <TextBlock Text="运行" FontWeight="SemiBold" />
+            </StackPanel>
+          </Button>
+          <Button Command="{Binding CancelCommand}"
+                  IsVisible="{Binding IsRunning}"
+                  Padding="16,8">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <TextBlock Classes="icon" Text="&#xE71A;" FontSize="13" />
+              <TextBlock Text="取消" />
+            </StackPanel>
+          </Button>
+        </StackPanel>
+      </Grid>
+
+      <!-- 动作切换（多动作插件） -->
+      <StackPanel Spacing="6" IsVisible="{Binding HasMultipleActions}">
+        <ListBox Classes="pills"
+                 ItemsSource="{Binding Actions}"
+                 SelectedItem="{Binding SelectedAction}">
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="p:ActionDef">
+              <TextBlock Text="{Binding Title}" />
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+        <TextBlock Classes="caption" Text="{Binding ActionDescription}" IsVisible="{Binding HasActionDescription}" />
+      </StackPanel>
+
+      <!-- 动态表单卡片 -->
+      <Border Classes="card" IsVisible="{Binding HasFields}">
+        <ItemsControl ItemsSource="{Binding Fields}">
+          <ItemsControl.DataTemplates>
+            <!-- 单行 / 多行文本 -->
+            <DataTemplate DataType="f:TextFieldViewModel">
+              <StackPanel Spacing="6" Margin="0,0,0,16">
+                <TextBlock Classes="body-strong" Text="{Binding Label}" />
+                <TextBlock Classes="caption" Text="{Binding Description}" IsVisible="{Binding HasDescription}" />
+                <TextBox Text="{Binding Text}"
+                         Watermark="{Binding Placeholder}"
+                         AcceptsReturn="{Binding IsMultiline}"
+                         TextWrapping="{Binding Wrapping}"
+                         MinHeight="{Binding InputMinHeight}" />
+                <TextBlock Text="{Binding Error}"
+                           Foreground="{DynamicResource ErrorBrush}"
+                           FontSize="12"
+                           IsVisible="{Binding Error, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+              </StackPanel>
+            </DataTemplate>
+
+            <!-- 数值 -->
+            <DataTemplate DataType="f:NumberFieldViewModel">
+              <StackPanel Spacing="6" Margin="0,0,0,16">
+                <TextBlock Classes="body-strong" Text="{Binding Label}" />
+                <TextBlock Classes="caption" Text="{Binding Description}" IsVisible="{Binding HasDescription}" />
+                <NumericUpDown Value="{Binding Value}"
+                               Minimum="{Binding Minimum}"
+                               Maximum="{Binding Maximum}"
+                               Increment="{Binding Increment}"
+                               Watermark="{Binding Placeholder}"
+                               HorizontalAlignment="Left"
+                               Width="220" />
+                <TextBlock Text="{Binding Error}"
+                           Foreground="{DynamicResource ErrorBrush}"
+                           FontSize="12"
+                           IsVisible="{Binding Error, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+              </StackPanel>
+            </DataTemplate>
+
+            <!-- 布尔开关 -->
+            <DataTemplate DataType="f:BoolFieldViewModel">
+              <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,16">
+                <StackPanel Spacing="2" VerticalAlignment="Center">
+                  <TextBlock Classes="body-strong" Text="{Binding Label}" />
+                  <TextBlock Classes="caption" Text="{Binding Description}" IsVisible="{Binding HasDescription}" />
+                </StackPanel>
+                <ToggleSwitch Grid.Column="1" IsChecked="{Binding IsChecked}" OnContent="开" OffContent="关" />
+              </Grid>
+            </DataTemplate>
+
+            <!-- 下拉选择 -->
+            <DataTemplate DataType="f:SelectFieldViewModel">
+              <StackPanel Spacing="6" Margin="0,0,0,16">
+                <TextBlock Classes="body-strong" Text="{Binding Label}" />
+                <TextBlock Classes="caption" Text="{Binding Description}" IsVisible="{Binding HasDescription}" />
+                <ComboBox ItemsSource="{Binding Options}"
+                          SelectedItem="{Binding Selected}"
+                          MinWidth="220" />
+                <TextBlock Text="{Binding Error}"
+                           Foreground="{DynamicResource ErrorBrush}"
+                           FontSize="12"
+                           IsVisible="{Binding Error, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+              </StackPanel>
+            </DataTemplate>
+
+            <!-- 文件 / 文件夹 -->
+            <DataTemplate DataType="f:PathFieldViewModel">
+              <StackPanel Spacing="6" Margin="0,0,0,16">
+                <TextBlock Classes="body-strong" Text="{Binding Label}" />
+                <TextBlock Classes="caption" Text="{Binding Description}" IsVisible="{Binding HasDescription}" />
+                <c:PathFieldControl />
+                <TextBlock Text="{Binding Error}"
+                           Foreground="{DynamicResource ErrorBrush}"
+                           FontSize="12"
+                           IsVisible="{Binding Error, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+              </StackPanel>
+            </DataTemplate>
+          </ItemsControl.DataTemplates>
+        </ItemsControl>
+      </Border>
+
+      <!-- 运行进度 -->
+      <Border Classes="card" IsVisible="{Binding IsRunning}" Padding="16">
+        <StackPanel Spacing="8">
+          <Grid ColumnDefinitions="*,Auto">
+            <TextBlock Text="{Binding CurrentJob.Message}" FontWeight="Medium" />
+            <TextBlock Grid.Column="1" Classes="caption" Text="{Binding CurrentJob.StatusText}" />
+          </Grid>
+          <ProgressBar Value="{Binding CurrentJob.ProgressValue}"
+                       Maximum="100"
+                       IsIndeterminate="{Binding !CurrentJob.HasProgress}" />
+        </StackPanel>
+      </Border>
+
+      <!-- 错误输出 -->
+      <Border Classes="card" IsVisible="{Binding HasError}" BorderBrush="{DynamicResource ErrorBrush}">
+        <StackPanel Spacing="6">
+          <TextBlock Classes="body-strong" Text="执行失败" Foreground="{DynamicResource ErrorBrush}" />
+          <SelectableTextBlock Text="{Binding Error}" TextWrapping="Wrap" FontSize="13" />
+        </StackPanel>
+      </Border>
+
+      <!-- 结果输出 -->
+      <Border Classes="card" IsVisible="{Binding HasResult}">
+        <c:ResultView DataContext="{Binding Result}" />
+      </Border>
+
+      <!-- 日志输出 -->
+      <Expander Header="运行日志" IsVisible="{Binding HasJob}" HorizontalAlignment="Stretch">
+        <ItemsControl ItemsSource="{Binding CurrentJob.Logs}" Margin="0,8,0,0">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <SelectableTextBlock Text="{Binding}"
+                                   FontFamily="Cascadia Mono, Consolas, monospace"
+                                   FontSize="12"
+                                   Foreground="{DynamicResource SecondaryTextBrush}"
+                                   TextWrapping="Wrap" />
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </Expander>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

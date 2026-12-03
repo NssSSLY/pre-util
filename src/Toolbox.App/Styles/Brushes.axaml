@@ -1,0 +1,49 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- 参考 WinUI 3 / Fluent 2 的层级配色 -->
+  <ResourceDictionary.ThemeDictionaries>
+    <ResourceDictionary x:Key="Light">
+      <SolidColorBrush x:Key="SolidBackgroundBrush" Color="#F3F3F3" />
+      <SolidColorBrush x:Key="LayerBrush" Color="#80FFFFFF" />
+      <SolidColorBrush x:Key="LayerBorderBrush" Color="#0F000000" />
+      <SolidColorBrush x:Key="CardBrush" Color="#B3FFFFFF" />
+      <SolidColorBrush x:Key="CardHoverBrush" Color="#F2FFFFFF" />
+      <SolidColorBrush x:Key="CardPressedBrush" Color="#80F9F9F9" />
+      <SolidColorBrush x:Key="CardBorderBrush" Color="#14000000" />
+      <SolidColorBrush x:Key="SubtleBrush" Color="#09000000" />
+      <SolidColorBrush x:Key="SubtleHoverBrush" Color="#0F000000" />
+      <SolidColorBrush x:Key="SecondaryTextBrush" Color="#9E000000" />
+      <SolidColorBrush x:Key="TertiaryTextBrush" Color="#72000000" />
+      <SolidColorBrush x:Key="IconTileBrush" Color="#0A000000" />
+      <SolidColorBrush x:Key="DropZoneBrush" Color="#05000000" />
+      <SolidColorBrush x:Key="SuccessBrush" Color="#0F7B0F" />
+      <SolidColorBrush x:Key="ErrorBrush" Color="#C42B1C" />
+      <SolidColorBrush x:Key="WarningBgBrush" Color="#FFF4CE" />
+      <SolidColorBrush x:Key="CodeBgBrush" Color="#08000000" />
+    </ResourceDictionary>
+    <ResourceDictionary x:Key="Dark">
+      <SolidColorBrush x:Key="SolidBackgroundBrush" Color="#202020" />
+      <SolidColorBrush x:Key="LayerBrush" Color="#4C3A3A3A" />
+      <SolidColorBrush x:Key="LayerBorderBrush" Color="#19000000" />
+      <SolidColorBrush x:Key="CardBrush" Color="#0DFFFFFF" />
+      <SolidColorBrush x:Key="CardHoverBrush" Color="#15FFFFFF" />
+      <SolidColorBrush x:Key="CardPressedBrush" Color="#08FFFFFF" />
+      <SolidColorBrush x:Key="CardBorderBrush" Color="#1AFFFFFF" />
+      <SolidColorBrush x:Key="SubtleBrush" Color="#0FFFFFFF" />
+      <SolidColorBrush x:Key="SubtleHoverBrush" Color="#15FFFFFF" />
+      <SolidColorBrush x:Key="SecondaryTextBrush" Color="#C5FFFFFF" />
+      <SolidColorBrush x:Key="TertiaryTextBrush" Color="#87FFFFFF" />
+      <SolidColorBrush x:Key="IconTileBrush" Color="#12FFFFFF" />
+      <SolidColorBrush x:Key="DropZoneBrush" Color="#06FFFFFF" />
+      <SolidColorBrush x:Key="SuccessBrush" Color="#6CCB5F" />
+      <SolidColorBrush x:Key="ErrorBrush" Color="#FF99A4" />
+      <SolidColorBrush x:Key="WarningBgBrush" Color="#433519" />
+      <SolidColorBrush x:Key="CodeBgBrush" Color="#33000000" />
+    </ResourceDictionary>
+  </ResourceDictionary.ThemeDictionaries>
+
+  <LinearGradientBrush x:Key="LogoBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+    <GradientStop Offset="0" Color="#7B61FF" />
+    <GradientStop Offset="1" Color="#00B7C3" />
+  </LinearGradientBrush>
+</ResourceDictionary>

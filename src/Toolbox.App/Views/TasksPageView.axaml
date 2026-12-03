@@ -1,0 +1,71 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Toolbox.App.ViewModels"
+             xmlns:j="using:Toolbox.Core.Jobs"
+             x:Class="Toolbox.App.Views.TasksPageView"
+             x:DataType="vm:TasksPageViewModel">
+  <ScrollViewer Padding="32,24,32,32">
+    <StackPanel Spacing="20" MaxWidth="920" HorizontalAlignment="Stretch">
+      <Grid ColumnDefinitions="*,Auto">
+        <StackPanel Spacing="4">
+          <TextBlock Classes="title" Text="任务中心" />
+          <TextBlock Classes="caption" Text="查看工具执行进度、取消运行中任务或回顾历史记录" />
+        </StackPanel>
+        <Button Grid.Column="1"
+                Classes="subtle"
+                Command="{Binding ClearFinishedCommand}"
+                VerticalAlignment="Center"
+                Content="清除已完成" />
+      </Grid>
+
+      <ItemsControl ItemsSource="{Binding Jobs}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="j:Job">
+            <Border Classes="card" Padding="16" Margin="0,0,0,10">
+              <StackPanel Spacing="8">
+                <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="12">
+                  <Border Classes="icon-tile" Width="34" Height="34">
+                    <TextBlock Text="{Binding Icon}" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                  </Border>
+                  <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                    <TextBlock Classes="body-strong" Text="{Binding Title}" />
+                    <TextBlock Classes="caption" Text="{Binding Message}" TextTrimming="CharacterEllipsis" />
+                  </StackPanel>
+                  <StackPanel Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right" Spacing="2">
+                    <TextBlock Text="{Binding StatusText}" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Right" />
+                    <TextBlock Classes="caption" Text="{Binding CreatedAtText}" HorizontalAlignment="Right" />
+                  </StackPanel>
+                  <Button Grid.Column="3"
+                          Classes="subtle"
+                          Content="取消"
+                          Command="{Binding CancelCommand}"
+                          IsVisible="{Binding IsRunning}"
+                          VerticalAlignment="Center" />
+                </Grid>
+
+                <ProgressBar Value="{Binding ProgressValue}"
+                             Maximum="100"
+                             IsIndeterminate="{Binding !HasProgress}"
+                             IsVisible="{Binding IsRunning}" />
+
+                <SelectableTextBlock Text="{Binding Error}"
+                                     Foreground="{DynamicResource ErrorBrush}"
+                                     FontSize="12"
+                                     TextWrapping="Wrap"
+                                     IsVisible="{Binding IsFailed}" />
+              </StackPanel>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+
+      <Border Classes="card" IsVisible="{Binding IsEmpty}" Padding="40">
+        <StackPanel Spacing="8" HorizontalAlignment="Center">
+          <TextBlock Classes="icon" Text="&#xE9D5;" FontSize="32" HorizontalAlignment="Center" Foreground="{DynamicResource TertiaryTextBrush}" />
+          <TextBlock Classes="subtitle" Text="暂无任务" HorizontalAlignment="Center" />
+          <TextBlock Classes="caption" Text="运行任意工具后，任务进度与记录会显示在这里。" HorizontalAlignment="Center" />
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

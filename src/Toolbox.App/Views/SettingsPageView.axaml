@@ -1,0 +1,86 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Toolbox.App.ViewModels"
+             x:Class="Toolbox.App.Views.SettingsPageView"
+             x:DataType="vm:SettingsPageViewModel">
+  <ScrollViewer Padding="32,24,32,32">
+    <StackPanel Spacing="18" MaxWidth="760" HorizontalAlignment="Stretch">
+      <StackPanel Spacing="4">
+        <TextBlock Classes="title" Text="设置" />
+        <TextBlock Classes="caption" Text="外观、插件路径与后台进程管理" />
+      </StackPanel>
+
+      <!-- 外观 -->
+      <Border Classes="card">
+        <StackPanel Spacing="16">
+          <TextBlock Classes="subtitle" Text="外观" />
+          <Grid ColumnDefinitions="*,Auto">
+            <StackPanel Spacing="2" VerticalAlignment="Center">
+              <TextBlock Classes="body-strong" Text="主题" />
+              <TextBlock Classes="caption" Text="切换浅色、深色或跟随 Windows 系统主题" />
+            </StackPanel>
+            <ComboBox Grid.Column="1"
+                      ItemsSource="{Binding ThemeOptions}"
+                      SelectedIndex="{Binding SelectedThemeIndex}"
+                      Width="160" />
+          </Grid>
+          <Grid ColumnDefinitions="*,Auto">
+            <StackPanel Spacing="2" VerticalAlignment="Center">
+              <TextBlock Classes="body-strong" Text="Mica 材质背景（Windows 11）" />
+              <TextBlock Classes="caption" Text="重新打开窗口后生效" />
+            </StackPanel>
+            <ToggleSwitch Grid.Column="1" IsChecked="{Binding UseMica}" OnContent="开" OffContent="关" />
+          </Grid>
+        </StackPanel>
+      </Border>
+
+      <!-- 插件与进程 -->
+      <Border Classes="card">
+        <StackPanel Spacing="16">
+          <TextBlock Classes="subtitle" Text="插件进程" />
+          <Grid ColumnDefinitions="*,Auto">
+            <StackPanel Spacing="2" VerticalAlignment="Center">
+              <TextBlock Classes="body-strong" Text="当前运行中的插件进程" />
+              <TextBlock Classes="caption" Text="插件在空闲超时后会自动退出并释放内存" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+              <TextBlock Text="{Binding RunningPlugins}" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center" />
+              <Button Content="全部停止" Command="{Binding StopAllPluginsCommand}" />
+            </StackPanel>
+          </Grid>
+        </StackPanel>
+      </Border>
+
+      <!-- 目录 -->
+      <Border Classes="card">
+        <StackPanel Spacing="14">
+          <TextBlock Classes="subtitle" Text="数据与插件目录" />
+          <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+            <StackPanel Spacing="2">
+              <TextBlock Classes="body-strong" Text="用户插件目录" />
+              <SelectableTextBlock Text="{Binding UserPluginsDir}" FontSize="12" Foreground="{DynamicResource SecondaryTextBrush}" />
+            </StackPanel>
+            <Button Grid.Column="1" Content="打开" Command="{Binding OpenPluginsFolderCommand}" VerticalAlignment="Center" />
+          </Grid>
+          <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+            <StackPanel Spacing="2">
+              <TextBlock Classes="body-strong" Text="数据目录" />
+              <SelectableTextBlock Text="{Binding DataRoot}" FontSize="12" Foreground="{DynamicResource SecondaryTextBrush}" />
+            </StackPanel>
+            <Button Grid.Column="1" Content="打开" Command="{Binding OpenDataFolderCommand}" VerticalAlignment="Center" />
+          </Grid>
+          <StackPanel Spacing="4">
+            <TextBlock Classes="body-strong" Text="插件搜索路径（按优先级）" />
+            <ItemsControl ItemsSource="{Binding PluginSearchDirs}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <SelectableTextBlock Text="{Binding}" FontSize="12" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,2" />
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

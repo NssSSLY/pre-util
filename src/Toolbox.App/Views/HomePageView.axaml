@@ -1,0 +1,99 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Toolbox.App.ViewModels"
+             x:Class="Toolbox.App.Views.HomePageView"
+             x:DataType="vm:HomePageViewModel">
+  <ScrollViewer Padding="32,24,32,32">
+    <StackPanel Spacing="20" MaxWidth="1120" HorizontalAlignment="Stretch">
+      <!-- 顶部标题与操作 -->
+      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+        <StackPanel Spacing="4">
+          <TextBlock Classes="title" Text="工具箱" />
+          <TextBlock Classes="caption" Text="{Binding Subtitle}" TextTrimming="CharacterEllipsis" />
+        </StackPanel>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+          <TextBox Text="{Binding SearchText}"
+                   Watermark="搜索工具名称或功能..."
+                   Width="240"
+                   VerticalContentAlignment="Center" />
+          <Button Classes="subtle" Command="{Binding ReloadCommand}" ToolTip.Tip="重新扫描插件">
+            <TextBlock Classes="icon" Text="&#xE72C;" />
+          </Button>
+          <Button Classes="subtle" Command="{Binding OpenPluginsFolderCommand}" ToolTip.Tip="打开插件目录">
+            <TextBlock Classes="icon" Text="&#xE8B7;" />
+          </Button>
+        </StackPanel>
+      </Grid>
+
+      <!-- 错误提示 -->
+      <Border IsVisible="{Binding HasErrors}"
+              Background="{DynamicResource WarningBgBrush}"
+              CornerRadius="8"
+              Padding="14,10">
+        <TextBlock Text="{Binding ErrorSummary}" TextWrapping="Wrap" FontSize="13" />
+      </Border>
+
+      <!-- 分类胶囊 -->
+      <ListBox Classes="pills"
+               ItemsSource="{Binding Categories}"
+               SelectedItem="{Binding SelectedCategory}" />
+
+      <!-- 工具网格 -->
+      <ItemsControl ItemsSource="{Binding Tools}">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <WrapPanel Orientation="Horizontal" />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:ToolItemViewModel">
+            <Button Classes="card"
+                    Command="{Binding OpenCommand}"
+                    Width="256"
+                    Height="132"
+                    Margin="0,0,14,14">
+              <Grid RowDefinitions="Auto,*,Auto" RowSpacing="8">
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                  <Border Classes="icon-tile" Width="40" Height="40">
+                    <TextBlock Text="{Binding Icon}"
+                               FontSize="20"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center" />
+                  </Border>
+                  <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                    <TextBlock Classes="body-strong" Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Classes="caption" Text="{Binding Category}" />
+                  </StackPanel>
+                  <Border Grid.Column="2" Classes="tag" VerticalAlignment="Top">
+                    <TextBlock Text="{Binding RuntimeLabel}" />
+                  </Border>
+                </Grid>
+
+                <TextBlock Grid.Row="1"
+                           Classes="caption"
+                           Text="{Binding Description}"
+                           TextWrapping="Wrap"
+                           MaxLines="2"
+                           TextTrimming="CharacterEllipsis" />
+
+                <Grid Grid.Row="2" ColumnDefinitions="*,Auto">
+                  <TextBlock Classes="caption" Text="{Binding ActionsText}" Foreground="{DynamicResource TertiaryTextBrush}" />
+                  <TextBlock Grid.Column="1" Classes="icon" Text="&#xE72A;" FontSize="12" Foreground="{DynamicResource TertiaryTextBrush}" />
+                </Grid>
+              </Grid>
+            </Button>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+
+      <!-- 空状态 -->
+      <Border Classes="card" IsVisible="{Binding IsEmpty}" Padding="40">
+        <StackPanel Spacing="10" HorizontalAlignment="Center">
+          <TextBlock Classes="icon" Text="&#xE721;" FontSize="32" HorizontalAlignment="Center" Foreground="{DynamicResource TertiaryTextBrush}" />
+          <TextBlock Classes="subtitle" Text="没有找到匹配的工具" HorizontalAlignment="Center" />
+          <TextBlock Classes="caption" Text="尝试修改搜索关键词，或将插件放入 plugins 目录后点击刷新。" HorizontalAlignment="Center" />
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

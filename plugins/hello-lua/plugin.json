@@ -1,0 +1,23 @@
+{
+  "id": "demo.lua.text",
+  "name": "Lua 文本重复",
+  "version": "1.0.0",
+  "description": "Lua 示例插件：按指定次数与分隔符拼接文本（需在 runtimes/lua/ 放入 lua54.exe 或加入 PATH）。",
+  "category": "文本",
+  "icon": "🌙",
+  "runtime": "lua",
+  "entry": "main.lua",
+  "lifecycle": { "mode": "on-demand", "idleTimeoutSec": 60 },
+  "actions": [
+    {
+      "id": "repeat",
+      "title": "重复文本",
+      "inputs": [
+        { "name": "text", "label": "文本", "type": "text", "required": true, "default": "Hello Lua!" },
+        { "name": "times", "label": "次数", "type": "number", "default": 3, "min": 1, "max": 50, "step": 1 },
+        { "name": "sep", "label": "分隔符", "type": "text", "default": " | " }
+      ],
+      "output": "text"
+    }
+  ]
+}

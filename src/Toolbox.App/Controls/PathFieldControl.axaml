@@ -1,0 +1,59 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:f="using:Toolbox.App.ViewModels.Fields"
+             x:Class="Toolbox.App.Controls.PathFieldControl"
+             x:DataType="f:PathFieldViewModel">
+  <Border x:Name="DropZone"
+          Classes="dropzone"
+          DragDrop.AllowDrop="True">
+    <StackPanel Spacing="10">
+      <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+        <TextBlock Classes="icon"
+                   Text="{Binding Glyph}"
+                   FontSize="18"
+                   Foreground="{DynamicResource SecondaryTextBrush}" />
+        <TextBlock Grid.Column="1"
+                   Classes="caption"
+                   Text="{Binding Hint}"
+                   VerticalAlignment="Center"
+                   TextTrimming="CharacterEllipsis" />
+        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6">
+          <Button Content="{Binding BrowseText}"
+                  Click="OnBrowseClick"
+                  Padding="12,5" />
+          <Button Classes="subtle"
+                  Content="清空"
+                  Command="{Binding ClearCommand}"
+                  IsVisible="{Binding HasPaths}" />
+        </StackPanel>
+      </Grid>
+
+      <ItemsControl ItemsSource="{Binding Paths}" IsVisible="{Binding HasPaths}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="f:PathItem">
+            <Border Background="{DynamicResource CardBrush}"
+                    BorderBrush="{DynamicResource CardBorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="6"
+                    Padding="10,6"
+                    Margin="0,2">
+              <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                <StackPanel Spacing="1">
+                  <TextBlock Text="{Binding Name}" FontWeight="Medium" TextTrimming="CharacterEllipsis" />
+                  <TextBlock Classes="caption" Text="{Binding Folder}" TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+                <Button Grid.Column="1"
+                        Classes="subtle"
+                        Command="{Binding RemoveCommand}"
+                        ToolTip.Tip="移除"
+                        Padding="6,4">
+                  <TextBlock Classes="icon" Text="&#xE711;" FontSize="12" />
+                </Button>
+              </Grid>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </StackPanel>
+  </Border>
+</UserControl>

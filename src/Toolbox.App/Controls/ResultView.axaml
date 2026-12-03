@@ -1,0 +1,73 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Toolbox.App.ViewModels"
+             x:Class="Toolbox.App.Controls.ResultView"
+             x:DataType="vm:ResultViewModel">
+  <StackPanel Spacing="12">
+    <!-- 文本 / Markdown / JSON -->
+    <StackPanel IsVisible="{Binding IsText}" Spacing="8">
+      <Grid ColumnDefinitions="*,Auto">
+        <TextBlock Classes="body-strong" Text="输出结果" VerticalAlignment="Center" />
+        <Button Grid.Column="1" Classes="subtle" Click="OnCopyClick" ToolTip.Tip="复制到剪贴板">
+          <StackPanel Orientation="Horizontal" Spacing="6">
+            <TextBlock Classes="icon" Text="&#xE8C8;" FontSize="13" />
+            <TextBlock x:Name="CopyLabel" Text="复制" FontSize="12" />
+          </StackPanel>
+        </Button>
+      </Grid>
+      <TextBox Text="{Binding Text}"
+               IsReadOnly="True"
+               AcceptsReturn="True"
+               TextWrapping="Wrap"
+               MaxHeight="360"
+               Background="{DynamicResource CodeBgBrush}"
+               BorderBrush="{DynamicResource CardBorderBrush}"
+               FontFamily="Cascadia Mono, Consolas, Microsoft YaHei UI"
+               Padding="12" />
+    </StackPanel>
+
+    <!-- 文件列表 -->
+    <StackPanel IsVisible="{Binding IsFiles}" Spacing="8">
+      <TextBlock Classes="body-strong" Text="输出文件" />
+      <ItemsControl ItemsSource="{Binding Files}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:FileItemViewModel">
+            <Border Background="{DynamicResource CardBrush}"
+                    BorderBrush="{DynamicResource CardBorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="6"
+                    Padding="12,8"
+                    Margin="0,3">
+              <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                <StackPanel Spacing="2">
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBlock Text="{Binding Name}" FontWeight="Medium" />
+                    <TextBlock Classes="caption" Text="{Binding SizeText}" VerticalAlignment="Center" />
+                  </StackPanel>
+                  <TextBlock Classes="caption" Text="{Binding Folder}" TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+                <Button Grid.Column="1" Classes="subtle" Content="打开" Command="{Binding OpenCommand}" />
+                <Button Grid.Column="2" Classes="subtle" Content="定位" Command="{Binding RevealCommand}" />
+              </Grid>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </StackPanel>
+
+    <!-- 图片预览 -->
+    <StackPanel IsVisible="{Binding IsImage}" Spacing="8">
+      <Grid ColumnDefinitions="*,Auto">
+        <TextBlock Classes="body-strong" Text="图片结果" VerticalAlignment="Center" />
+        <TextBlock Grid.Column="1" Classes="caption" Text="{Binding ImagePath}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+      </Grid>
+      <Border Background="{DynamicResource CodeBgBrush}"
+              BorderBrush="{DynamicResource CardBorderBrush}"
+              BorderThickness="1"
+              CornerRadius="8"
+              Padding="8">
+        <Image Source="{Binding Image}" MaxHeight="420" Stretch="Uniform" />
+      </Border>
+    </StackPanel>
+  </StackPanel>
+</UserControl>

@@ -1,0 +1,11 @@
+.dotnet/
+.nuget/
+.tools/
+runtimes/
+artifacts/
+bin/
+obj/
+dist/
+*.user
+.vs/
+__pycache__/

@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Toolbox.App/Toolbox.App.csproj" />
+    <Project Path="src/Toolbox.Core/Toolbox.Core.csproj" />
+    <Project Path="src/Toolbox.Protocol/Toolbox.Protocol.csproj" />
+    <Project Path="src/Toolbox.Sdk/Toolbox.Sdk.csproj" />
+  </Folder>
+  <Folder Name="/plugins/">
+    <Project Path="plugins/hello-csharp/HelloCSharp.csproj" />
+  </Folder>
+</Solution>

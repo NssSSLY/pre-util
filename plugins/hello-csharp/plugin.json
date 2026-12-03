@@ -1,0 +1,33 @@
+{
+  "id": "demo.csharp.hash",
+  "name": "文件哈希与编码",
+  "version": "1.0.0",
+  "description": "C# 示例插件：计算文件 SHA256/MD5 校验值，以及 Base64 编解码。",
+  "category": "文件",
+  "icon": "🔐",
+  "runtime": "csharp",
+  "entry": "dist/HelloCSharp.exe",
+  "lifecycle": { "mode": "on-demand", "idleTimeoutSec": 60 },
+  "actions": [
+    {
+      "id": "hash",
+      "title": "文件哈希",
+      "description": "计算本地文件的校验摘要",
+      "inputs": [
+        { "name": "file", "label": "目标文件", "type": "file", "required": true },
+        { "name": "algorithm", "label": "算法", "type": "select", "options": ["SHA256", "MD5", "SHA1", "SHA512"], "default": "SHA256" },
+        { "name": "uppercase", "label": "大写输出", "type": "bool", "default": false }
+      ],
+      "output": "text"
+    },
+    {
+      "id": "base64",
+      "title": "Base64 编解码",
+      "inputs": [
+        { "name": "text", "label": "文本内容", "type": "multiline", "required": true, "placeholder": "输入要编码或解码的文本…" },
+        { "name": "mode", "label": "模式", "type": "select", "options": ["编码", "解码"], "default": "编码" }
+      ],
+      "output": "text"
+    }
+  ]
+}

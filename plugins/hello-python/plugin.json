@@ -1,0 +1,30 @@
+{
+  "id": "demo.python.text",
+  "name": "文本统计与转换",
+  "version": "1.0.0",
+  "description": "Python 示例插件：统计字符/词数/行数，或执行大小写、去重排序等转换。",
+  "category": "文本",
+  "icon": "🐍",
+  "runtime": "python",
+  "entry": "main.py",
+  "lifecycle": { "mode": "on-demand", "idleTimeoutSec": 60 },
+  "actions": [
+    {
+      "id": "stats",
+      "title": "文本统计",
+      "inputs": [
+        { "name": "text", "label": "输入文本", "type": "multiline", "required": true, "placeholder": "粘贴任意文本…" }
+      ],
+      "output": "json"
+    },
+    {
+      "id": "transform",
+      "title": "文本转换",
+      "inputs": [
+        { "name": "text", "label": "输入文本", "type": "multiline", "required": true },
+        { "name": "mode", "label": "转换方式", "type": "select", "options": ["大写", "小写", "去重排序行", "反转"], "default": "大写" }
+      ],
+      "output": "text"
+    }
+  ]
+}
